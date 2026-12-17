@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vocal Analysis</title><body style="background:#111827;color:#f3f4f6;font:16px system-ui;padding:2rem"><p id="status">Loading Vocal Analysis (18 MB)…</p><script>
+(async()=>{
+try{
+const paths=["source/part-00.txt","source/part-01.txt","source/part-02.txt","source/part-03.txt","source/part-04.txt","source/part-05.txt","source/part-06.txt","source/part-07.txt","source/part-08.txt","source/part-09.txt","source/part-10.txt","source/part-11.txt","source/part-12.txt"];
+const parts=await Promise.all(paths.map(async p=>{const r=await fetch(p);if(!r.ok)throw Error(p+": HTTP "+r.status);return new Uint8Array(await r.arrayBuffer())}));
+const size=parts.reduce((n,p)=>n+p.length,0);if(size!==18036582)throw Error("Source length mismatch: "+size);
+const all=new Uint8Array(size);let offset=0;for(const part of parts){all.set(part,offset);offset+=part.length}
+const html=new TextDecoder("utf-8",{fatal:true}).decode(all);
+document.open();document.write(html);document.close();
+}catch(e){document.getElementById("status").textContent="Unable to load Vocal Analysis: "+e.message;}
+})();
+</script></body></html>

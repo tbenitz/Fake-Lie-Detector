@@ -1,0 +1,212 @@
+_CONTOURS=ph,Rh.FACE_LANDMARKS_TESSELATION=gh;var Mh=class extends ih{constructor(t,e){super(new Za(t,e),"input_image","norm_rect",!0),this.j={classifications:[]},On(t=this.h=new _o,0,1,e=new Os)}get baseOptions(){return Rn(this.h,Os,1)}set baseOptions(t){On(this.h,0,1,t)}o(t){return On(this.h,0,2,Po(t,Rn(this.h,ks,2))),this.l(t)}ua(t,e){return this.j={classifications:[]},eh(this,t,e),this.j}va(t,e,n){return this.j={classifications:[]},nh(this,t,n,e),this.j}m(){var t=new Di;Ii(t,"input_image"),Ii(t,"norm_rect"),Ui(t,"classifications");const e=new yi;Wn(e,vo,this.h);const n=new Li;ki(n,"mediapipe.tasks.vision.image_classifier.ImageClassifierGraph"),xi(n,"IMAGE:input_image"),xi(n,"NORM_RECT:norm_rect"),Si(n,"CLASSIFICATIONS:classifications"),n.o(e),Ci(t,n),this.g.attachProtoListener("classifications",((t,e)=>{this.j=function(t){const e={classifications:Pn(t,ps,1).map((t=>Oo(Rn(t,Xi,4)?.g()??[],Bn(Nn(t,2),0),jn(t,3))))};return null!=Fe(cn(t,2))&&(e.timestampMs=Bn(Fe(cn(t,2)),0)),e}(ys(t)),ea(this,e)})),this.g.attachEmptyPacketListener("classifications",(t=>{ea(this,t)})),t=t.g(),this.setGraph(new Uint8Array(t),!0)}};Mh.prototype.classifyForVideo=Mh.prototype.va,Mh.prototype.classify=Mh.prototype.ua,Mh.prototype.setOptions=Mh.prototype.o,Mh.createFromModelPath=function(t,e){return Qa(Mh,t,{baseOptions:{modelAssetPath:e}})},Mh.createFromModelBuffer=function(t,e){return Qa(Mh,t,{baseOptions:{modelAssetBuffer:e}})},Mh.createFromOptions=function(t,e){return Qa(Mh,t,e)};var Ph=class extends ih{constructor(t,e){super(new Za(t,e),"image_in","norm_rect",!0),this.h=new Eo,this.embeddings={embeddings:[]},On(t=this.h,0,1,e=new Os)}get baseOptions(){return Rn(this.h,Os,1)}set baseOptions(t){On(this.h,0,1,t)}o(t){var e=this.h,n=Rn(this.h,Ss,2);return n=n?n.clone():new Ss,void 0!==t.l2Normalize?Vn(n,1,t.l2Normalize):"l2Normalize"in t&&dn(n,1),void 0!==t.quantize?Vn(n,2,t.quantize):"quantize"in t&&dn(n,2),On(e,0,2,n),this.l(t)}Ba(t,e){return eh(this,t,e),this.embeddings}Ca(t,e,n){return nh(this,t,n,e),this.embeddings}m(){var t=new Di;Ii(t,"image_in"),Ii(t,"norm_rect"),Ui(t,"embeddings_out");const e=new yi;Wn(e,wo,this.h);const n=new Li;ki(n,"mediapipe.tasks.vision.image_embedder.ImageEmbedderGraph"),xi(n,"IMAGE:image_in"),xi(n,"NORM_RECT:norm_rect"),Si(n,"EMBEDDINGS:embeddings_out"),n.o(e),Ci(t,n),this.g.attachProtoListener("embeddings_out",((t,e)=>{t=bs(t),this.embeddings=function(t){return{embeddings:Pn(t,Es,1).map((t=>{const e={headIndex:Bn(Nn(t,3),0)??-1,headName:jn(t,4)??""};if(void 0!==Fn(t,_s,xn(t,1)))t=yn(t=Rn(t,_s,xn(t,1)),1,ve),e.floatEmbedding=t.slice();else{const n=new Uint8Array(0);e.quantizedEmbedding=Rn(t,vs,xn(t,2))?.qa()?.h()??n}return e})),timestampMs:Bn(Fe(cn(t,2)),0)}}(t),ea(this,e)})),this.g.attachEmptyPacketListener("embeddings_out",(t=>{ea(this,t)})),t=t.g(),this.setGraph(new Uint8Array(t),!0)}};Ph.cosineSimilarity=function(t,e){if(t.floatEmbedding&&e.floatEmbedding)t=No(t.floatEmbedding,e.floatEmbedding);else{if(!t.quantizedEmbedding||!e.quantizedEmbedding)throw Error("Cannot compute cosine similarity between quantized and float embeddings.");t=No(Do(t.quantizedEmbedding),Do(e.quantizedEmbedding))}return t},Ph.prototype.embedForVideo=Ph.prototype.Ca,Ph.prototype.embed=Ph.prototype.Ba,Ph.prototype.setOptions=Ph.prototype.o,Ph.createFromModelPath=function(t,e){return Qa(Ph,t,{baseOptions:{modelAssetPath:e}})},Ph.createFromModelBuffer=function(t,e){return Qa(Ph,t,{baseOptions:{modelAssetBuffer:e}})},Ph.createFromOptions=function(t,e){return Qa(Ph,t,e)};var Oh=class{constructor(t,e,n){this.confidenceMasks=t,this.categoryMask=e,this.qualityScores=n}close(){this.confidenceMasks?.forEach((t=>{t.close()})),this.categoryMask?.close()}};function Ch(t){t.categoryMask=void 0,t.confidenceMasks=void 0,t.qualityScores=void 0}function Ih(t){try{const e=new Oh(t.confidenceMasks,t.categoryMask,t.qualityScores);if(!t.j)return e;t.j(e)}finally{ia(t)}}Oh.prototype.close=Oh.prototype.close;var Uh=class extends ih{constructor(t,e){super(new Za(t,e),"image_in","norm_rect",!1),this.u=[],this.outputCategoryMask=!1,this.outputConfidenceMasks=!0,this.h=new xo,this.v=new To,On(this.h,0,3,this.v),On(t=this.h,0,1,e=new Os)}get baseOptions(){return Rn(this.h,Os,1)}set baseOptions(t){On(this.h,0,1,t)}o(t){return void 0!==t.displayNamesLocale?dn(this.h,2,Me(t.displayNamesLocale)):"displayNamesLocale"in t&&dn(this.h,2),"outputCategoryMask"in t&&(this.outputCategoryMask=t.outputCategoryMask??!1),"outputConfidenceMasks"in t&&(this.outputConfidenceMasks=t.outputConfidenceMasks??!0),super.l(t)}L(){!function(t){const e=Pn(t.fa(),Li,1).filter((t=>jn(t,1).includes("mediapipe.tasks.TensorsToSegmentationCalculator")));if(t.u=[],1<e.length)throw Error("The graph has more than one mediapipe.tasks.TensorsToSegmentationCalculator.");1===e.length&&(Rn(e[0],yi,7)?.l()?.g()??new Map).forEach(((e,n)=>{t.u[Number(n)]=jn(e,1)}))}(this)}ga(t,e,n){const r="function"!=typeof e?e:{};return this.j="function"==typeof e?e:n,Ch(this),eh(this,t,r),Ih(this)}Na(t,e,n,r){const i="function"!=typeof n?n:{};return this.j="function"==typeof n?n:r,Ch(this),nh(this,t,i,e),Ih(this)}Fa(){return this.u}m(){var t=new Di;Ii(t,"image_in"),Ii(t,"norm_rect");const e=new yi;Wn(e,So,this.h);const n=new Li;ki(n,"mediapipe.tasks.vision.image_segmenter.ImageSegmenterGraph"),xi(n,"IMAGE:image_in"),xi(n,"NORM_RECT:norm_rect"),n.o(e),Ci(t,n),na(this,t),this.outputConfidenceMasks&&(Ui(t,"confidence_masks"),Si(n,"CONFIDENCE_MASKS:confidence_masks"),ra(this,"confidence_masks"),this.g.da("confidence_masks",((t,e)=>{this.confidenceMasks=t.map((t=>rh(this,t,!0,!this.j))),ea(this,e)})),this.g.attachEmptyPacketListener("confidence_masks",(t=>{this.confidenceMasks=[],ea(this,t)}))),this.outputCategoryMask&&(Ui(t,"category_mask"),Si(n,"CATEGORY_MASK:category_mask"),ra(this,"category_mask"),this.g.W("category_mask",((t,e)=>{this.categoryMask=rh(this,t,!1,!this.j),ea(this,e)})),this.g.attachEmptyPacketListener("category_mask",(t=>{this.categoryMask=void 0,ea(this,t)}))),Ui(t,"quality_scores"),Si(n,"QUALITY_SCORES:quality_scores"),this.g.attachFloatVectorListener("quality_scores",((t,e)=>{this.qualityScores=t,ea(this,e)})),this.g.attachEmptyPacketListener("quality_scores",(t=>{this.categoryMask=void 0,ea(this,t)})),t=t.g(),this.setGraph(new Uint8Array(t),!0)}};Uh.prototype.getLabels=Uh.prototype.Fa,Uh.prototype.segmentForVideo=Uh.prototype.Na,Uh.prototype.segment=Uh.prototype.ga,Uh.prototype.setOptions=Uh.prototype.o,Uh.createFromModelPath=function(t,e){return Qa(Uh,t,{baseOptions:{modelAssetPath:e}})},Uh.createFromModelBuffer=function(t,e){return Qa(Uh,t,{baseOptions:{modelAssetBuffer:e}})},Uh.createFromOptions=function(t,e){return Qa(Uh,t,e)};var Dh=class{constructor(t,e,n){this.confidenceMasks=t,this.categoryMask=e,this.qualityScores=n}close(){this.confidenceMasks?.forEach((t=>{t.close()})),this.categoryMask?.close()}};Dh.prototype.close=Dh.prototype.close;var Nh=class extends zn{constructor(t){super(t)}},Bh=[0,jr,-2],Gh=[0,Cr,-3,Hr],jh=[0,Cr,-3,Hr,Cr,-1],Vh=[0,jh],Xh=[0,Vh,Bh],Hh=[0,jh,Bh],Wh=[0,jh,jr,-1],zh=[0,Wh,Bh],Kh=[0,Cr,-3,Hr,Bh,-1],Yh=[0,Cr,-3,Hr,ti],$h=class extends zn{constructor(t){super(t)}},qh=[0,Cr,-1,Hr],Jh=class extends zn{constructor(){super()}};Jh.B=[1];var Zh=class extends zn{constructor(t){super(t)}},Qh=[1,2,3,4,5,6,7,8,9,10,14,15],tc=[0,Qh,Jr,jh,Jr,Hh,Jr,Vh,Jr,Xh,Jr,qh,Jr,Yh,Jr,Gh,Jr,[0,Yr,Cr,-2,Hr,jr,Hr,-1,2,Cr,Bh],Jr,Wh,Jr,zh,Cr,Bh,Yr,Jr,Kh,Jr,[0,Or,qh]],ec=[0,Yr,jr,-1,Hr],nc=class extends zn{constructor(){super()}};nc.B=[1],nc.prototype.g=si([0,Or,tc,Yr,ec]);var rc=class extends ih{constructor(t,e){super(new Za(t,e),"image_in","norm_rect_in",!1),this.outputCategoryMask=!1,this.outputConfidenceMasks=!0,this.h=new xo,this.v=new To,On(this.h,0,3,this.v),On(t=this.h,0,1,e=new Os)}get baseOptions(){return Rn(this.h,Os,1)}set baseOptions(t){On(this.h,0,1,t)}o(t){return"outputCategoryMask"in t&&(this.outputCategoryMask=t.outputCategoryMask??!1),"outputConfidenceMasks"in t&&(this.outputConfidenceMasks=t.outputConfidenceMasks??!0),super.l(t)}ga(t,e,n,r){const i="function"!=typeof n?n:{};this.j="function"==typeof n?n:r,this.qualityScores=this.categoryMask=this.confidenceMasks=void 0,n=this.J+1,r=new nc;const s=new Zh;var o=new Nh;if(Xn(o,1,255),On(s,0,12,o),e.keypoint&&e.scribble)throw Error("Cannot provide both keypoint and scribble.");if(e.keypoint){var a=new $h;Vn(a,3,!0),Hn(a,1,e.keypoint.x),Hn(a,2,e.keypoint.y),Cn(s,5,Qh,a)}else{if(!e.scribble)throw Error("Must provide either a keypoint or a scribble.");for(a of(o=new Jh,e.scribble))Vn(e=new $h,3,!0),Hn(e,1,a.x),Hn(e,2,a.y),Dn(o,1,$h,e);Cn(s,15,Qh,o)}Dn(r,1,Zh,s),this.g.addProtoToStream(r.g(),"drishti.RenderData","roi_in",n),eh(this,t,i);t:{try{const t=new Dh(this.confidenceMasks,this.categoryMask,this.qualityScores);if(!this.j){var h=t;break t}this.j(t)}finally{ia(this)}h=void 0}return h}m(){var t=new Di;Ii(t,"image_in"),Ii(t,"roi_in"),Ii(t,"norm_rect_in");const e=new yi;Wn(e,So,this.h);const n=new Li;ki(n,"mediapipe.tasks.vision.interactive_segmenter.InteractiveSegmenterGraph"),xi(n,"IMAGE:image_in"),xi(n,"ROI:roi_in"),xi(n,"NORM_RECT:norm_rect_in"),n.o(e),Ci(t,n),na(this,t),this.outputConfidenceMasks&&(Ui(t,"confidence_masks"),Si(n,"CONFIDENCE_MASKS:confidence_masks"),ra(this,"confidence_masks"),this.g.da("confidence_masks",((t,e)=>{this.confidenceMasks=t.map((t=>rh(this,t,!0,!this.j))),ea(this,e)})),this.g.attachEmptyPacketListener("confidence_masks",(t=>{this.confidenceMasks=[],ea(this,t)}))),this.outputCategoryMask&&(Ui(t,"category_mask"),Si(n,"CATEGORY_MASK:category_mask"),ra(this,"category_mask"),this.g.W("category_mask",((t,e)=>{this.categoryMask=rh(this,t,!1,!this.j),ea(this,e)})),this.g.attachEmptyPacketListener("category_mask",(t=>{this.categoryMask=void 0,ea(this,t)}))),Ui(t,"quality_scores"),Si(n,"QUALITY_SCORES:quality_scores"),this.g.attachFloatVectorListener("quality_scores",((t,e)=>{this.qualityScores=t,ea(this,e)})),this.g.attachEmptyPacketListener("quality_scores",(t=>{this.categoryMask=void 0,ea(this,t)})),t=t.g(),this.setGraph(new Uint8Array(t),!0)}};rc.prototype.segment=rc.prototype.ga,rc.prototype.setOptions=rc.prototype.o,rc.createFromModelPath=function(t,e){return Qa(rc,t,{baseOptions:{modelAssetPath:e}})},rc.createFromModelBuffer=function(t,e){return Qa(rc,t,{baseOptions:{modelAssetBuffer:e}})},rc.createFromOptions=function(t,e){return Qa(rc,t,e)};var ic=class extends ih{constructor(t,e){super(new Za(t,e),"input_frame_gpu","norm_rect",!1),this.j={detections:[]},On(t=this.h=new Lo,0,1,e=new Os)}get baseOptions(){return Rn(this.h,Os,1)}set baseOptions(t){On(this.h,0,1,t)}o(t){return void 0!==t.displayNamesLocale?dn(this.h,2,Me(t.displayNamesLocale)):"displayNamesLocale"in t&&dn(this.h,2),void 0!==t.maxResults?Xn(this.h,3,t.maxResults):"maxResults"in t&&dn(this.h,3),void 0!==t.scoreThreshold?Hn(this.h,4,t.scoreThreshold):"scoreThreshold"in t&&dn(this.h,4),void 0!==t.categoryAllowlist?Tn(this.h,5,t.categoryAllowlist):"categoryAllowlist"in t&&dn(this.h,5),void 0!==t.categoryDenylist?Tn(this.h,6,t.categoryDenylist):"categoryDenylist"in t&&dn(this.h,6),this.l(t)}F(t,e){return this.j={detections:[]},eh(this,t,e),this.j}G(t,e,n){return this.j={detections:[]},nh(this,t,n,e),this.j}m(){var t=new Di;Ii(t,"input_frame_gpu"),Ii(t,"norm_rect"),Ui(t,"detections");const e=new yi;Wn(e,Fo,this.h);const n=new Li;ki(n,"mediapipe.tasks.vision.ObjectDetectorGraph"),xi(n,"IMAGE:input_frame_gpu"),xi(n,"NORM_RECT:norm_rect"),Si(n,"DETECTIONS:detections"),n.o(e),Ci(t,n),this.g.attachProtoVectorListener("detections",((t,e)=>{for(const e of t)t=ns(e),this.j.detections.push(Co(t));ea(this,e)})),this.g.attachEmptyPacketListener("detections",(t=>{ea(this,t)})),t=t.g(),this.setGraph(new Uint8Array(t),!0)}};ic.prototype.detectForVideo=ic.prototype.G,ic.prototype.detect=ic.prototype.F,ic.prototype.setOptions=ic.prototype.o,ic.createFromModelPath=async function(t,e){return Qa(ic,t,{baseOptions:{modelAssetPath:e}})},ic.createFromModelBuffer=function(t,e){return Qa(ic,t,{baseOptions:{modelAssetBuffer:e}})},ic.createFromOptions=function(t,e){return Qa(ic,t,e)};var sc=class{constructor(t,e,n){this.landmarks=t,this.worldLandmarks=e,this.segmentationMasks=n}close(){this.segmentationMasks?.forEach((t=>{t.close()}))}};function oc(t){t.landmarks=[],t.worldLandmarks=[],t.segmentationMasks=void 0}function ac(t){try{const e=new sc(t.landmarks,t.worldLandmarks,t.segmentationMasks);if(!t.j)return e;t.j(e)}finally{ia(t)}}sc.prototype.close=sc.prototype.close;var hc=class extends ih{constructor(t,e){super(new Za(t,e),"image_in","norm_rect",!1),this.landmarks=[],this.worldLandmarks=[],this.outputSegmentationMasks=!1,On(t=this.h=new Ro,0,1,e=new Os),this.D=new go,On(this.h,0,3,this.D),this.v=new fo,On(this.h,0,2,this.v),Xn(this.v,4,1),Hn(this.v,2,.5),Hn(this.D,2,.5),Hn(this.h,4,.5)}get baseOptions(){return Rn(this.h,Os,1)}set baseOptions(t){On(this.h,0,1,t)}o(t){return"numPoses"in t&&Xn(this.v,4,t.numPoses??1),"minPoseDetectionConfidence"in t&&Hn(this.v,2,t.minPoseDetectionConfidence??.5),"minTrackingConfidence"in t&&Hn(this.h,4,t.minTrackingConfidence??.5),"minPosePresenceConfidence"in t&&Hn(this.D,2,t.minPosePresenceConfidence??.5),"outputSegmentationMasks"in t&&(this.outputSegmentationMasks=t.outputSegmentationMasks??!1),this.l(t)}F(t,e,n){const r="function"!=typeof e?e:{};return this.j="function"==typeof e?e:n,oc(this),eh(this,t,r),ac(this)}G(t,e,n,r){const i="function"!=typeof n?n:{};return this.j="function"==typeof n?n:r,oc(this),nh(this,t,i,e),ac(this)}m(){var t=new Di;Ii(t,"image_in"),Ii(t,"norm_rect"),Ui(t,"normalized_landmarks"),Ui(t,"world_landmarks"),Ui(t,"segmentation_masks");const e=new yi;Wn(e,Mo,this.h);const n=new Li;ki(n,"mediapipe.tasks.vision.pose_landmarker.PoseLandmarkerGraph"),xi(n,"IMAGE:image_in"),xi(n,"NORM_RECT:norm_rect"),Si(n,"NORM_LANDMARKS:normalized_landmarks"),Si(n,"WORLD_LANDMARKS:world_landmarks"),n.o(e),Ci(t,n),na(this,t),this.g.attachProtoVectorListener("normalized_landmarks",((t,e)=>{this.landmarks=[];for(const e of t)t=us(e),this.landmarks.push(Io(t));ea(this,e)})),this.g.attachEmptyPacketListener("normalized_landmarks",(t=>{this.landmarks=[],ea(this,t)})),this.g.attachProtoVectorListener("world_landmarks",((t,e)=>{this.worldLandmarks=[];for(const e of t)t=os(e),this.worldLandmarks.push(Uo(t));ea(this,e)})),this.g.attachEmptyPacketListener("world_landmarks",(t=>{this.worldLandmarks=[],ea(this,t)})),this.outputSegmentationMasks&&(Si(n,"SEGMENTATION_MASK:segmentation_masks"),ra(this,"segmentation_masks"),this.g.da("segmentation_masks",((t,e)=>{this.segmentationMasks=t.map((t=>rh(this,t,!0,!this.j))),ea(this,e)})),this.g.attachEmptyPacketListener("segmentation_masks",(t=>{this.segmentationMasks=[],ea(this,t)}))),t=t.g(),this.setGraph(new Uint8Array(t),!0)}};hc.prototype.detectForVideo=hc.prototype.G,hc.prototype.detect=hc.prototype.F,hc.prototype.setOptions=hc.prototype.o,hc.createFromModelPath=function(t,e){return Qa(hc,t,{baseOptions:{modelAssetPath:e}})},hc.createFromModelBuffer=function(t,e){return Qa(hc,t,{baseOptions:{modelAssetBuffer:e}})},hc.createFromOptions=function(t,e){return Qa(hc,t,e)},hc.POSE_CONNECTIONS=xh,exports.DrawingUtils=Na,exports.FaceDetector=sh,exports.FaceLandmarker=yh,exports.FaceStylizer=_h,exports.FilesetResolver=Xo,exports.GestureRecognizer=Ah,exports.HandLandmarker=kh,exports.HolisticLandmarker=Rh,exports.ImageClassifier=Mh,exports.ImageEmbedder=Ph,exports.ImageSegmenter=Uh,exports.ImageSegmenterResult=Oh,exports.InteractiveSegmenter=rc,exports.InteractiveSegmenterResult=Dh,exports.MPImage=Ka,exports.MPMask=Sa,exports.ObjectDetector=ic,exports.PoseLandmarker=hc,exports.VisionTaskRunner=ih;
+;return exports})();function asset(id){return Uint8Array.from(atob(document.getElementById(id).textContent),c=>c.charCodeAt(0))}function faceFiles(){let url=(id,type)=>URL.createObjectURL(new Blob([asset(id)],{type}));return {wasmLoaderPath:url('loader','text/javascript'),wasmBinaryPath:url('binary','application/wasm')}}
+</script><script>
+(()=>{
+'use strict';
+const {meter,resetBtn,health,view,cam,mask,tag,phase,videoOn,q,go,addCam,agree,msg,clock,dial,score,band,stats,plot,note,log,pop,titleClip,closeBtn,player,trace,events}=Object.fromEntries([...document.querySelectorAll('[id]')].map(el=>[el.id,el]));
+resetBtn.onclick=()=>{stream?.getTracks().forEach(t=>t.stop());location.reload()};
+closeBtn.onclick=()=>pop.close();
+window.addEventListener('error',e=>health.textContent='App error — '+e.message);
+window.addEventListener('unhandledrejection',e=>health.textContent='App error — '+e.reason);
+
+const $=id=>document.getElementById(id), prompts=['What day is it and what time of day is it?','What are you wearing today?','Describe two things you can see nearby.','What do you usually do in the morning?'], names=['Pitch','Level','Pitch variation','Pace','Answer delay','Longest pause','Eye motion','Face motion'],units=[' Hz',' dBFS',' %',' peaks/s',' s',' s',' %',' %'], base=[],med=a=>a.length?a.slice().sort((a,b)=>a-b)[a.length>>1]:null,mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+let stream,ctx,an,buf,gate=-55,rec,timer,start,frames,prev,ref,scale,n=0;
+const c=document.createElement('canvas');c.width=100;c.height=56;const g=c.getContext('2d',{willReadFrequently:true});
+let adding=false,profileId=1,rev=0,backup='',busySample=false;
+const extra=$('extra'),undo=$('undo'),fresh=$('fresh');
+function profile(){
+$('profile').textContent='P'+profileId+' · '+base.length+' samples · v'+rev;
+$('steps').innerHTML=Array.from({length:4},(_,i)=>'<i class="'+(base.length>i?'lit':'')+'"></i>').join('');
+extra.disabled=busySample||!ref;undo.disabled=busySample||!base.length||adding;fresh.disabled=busySample;
+extra.textContent=adding?'Cancel extra sample':'Add baseline';
+$('summary').textContent=ref?'Median pitch '+ref[0].toFixed(1)+' Hz · level '+ref[1].toFixed(1)+' dBFS · delay '+ref[4].toFixed(1)+' s. Changes apply to future responses.':'Record '+(4-base.length)+' more ordinary answers to establish a baseline.';
+phase.textContent=adding?'ADDITIONAL BASELINE':ref?'PROFILE READY · CUSTOM QUESTION':'CALIBRATION · '+(base.length+1)+' / 4';
+}
+function revise(){
+ref=scale=undefined;if(base.length>=4)calibrate();rev++;adding=false;q.readOnly=!ref;q.value=ref?backup:prompts[base.length];backup='';profile();display();draw(plot,[]);note.textContent='Profile updated. Earlier scores retain their original profile.';report('Profile '+profileId+' version '+rev+' samples '+base.length)}
+extra.onclick=()=>{adding=!adding;if(adding){backup=q.value;q.value=['Describe your favorite breakfast.','What can you see outside?','How do you usually spend a weekend?','Describe the last room you visited.'][base.length%4]}else{q.value=backup;backup=''}profile();display();msg.textContent=adding?'Use this prompt or enter your own neutral question. Record a normal answer.':'Ready for your question.'};
+undo.onclick=()=>{backup=q.value;base.pop();revise();msg.textContent='Last sample removed. Earlier clips remain in the log.'};
+fresh.onclick=()=>{if(!confirm('Start a new profile? Existing clips and their original results stay in this session.'))return;base.length=0;profileId++;rev=0;backup='';zero=null;revise();msg.textContent='New profile ready. Set forward gaze again if using the camera.'};
+function overall(m){let d=m.slice(0,6).flatMap((v,i)=>v==null||ref[i]==null?[]:[Math.min(100,50*Math.abs(v-ref[i])/scale[i])]);return d.length?Math.round(mean(d)):null}
+const mesh=$('mesh'),pen=mesh.getContext('2d'),fs=$('faceStatus'),center=$('center'),skin=document.createElement('canvas'),sc=skin.getContext('2d',{willReadFrequently:true});
+skin.width=96;skin.height=48;
+let detector,latest=null,zero=null,closed=false,blinkCount=0,lastFace=0,loop=false;
+function texture(p,w,h){
+let span=Math.abs(p[263].x-p[33].x)*w*.6,high=(p[9].y-p[10].y)*h*.48;
+if(span<48||high<12)return null;
+sc.drawImage(cam,p[10].x*w-span/2,p[10].y*h+high*.75,span,high,0,0,96,48);
+let a=sc.getImageData(0,0,96,48).data,total=0;
+for(let i=385;i<a.length-384;i+=4)total+=Math.abs(a[i]-(a[i-384]+a[i+384])/2);
+return +(total/(96*46)).toFixed(1)}
+function gaze(f){
+if(f.shut)return 'Eyes closed';if(!zero)return 'Set forward gaze';
+let dx=f.x-zero.x,dy=f.y-zero.y;
+return [dy<-.12?'Up':dy>.12?'Down':'',dx<-.052?'Right':dx>.052?'Left':''].filter(Boolean).join(' ')||'Forward'}
+center.onclick=()=>{if(!latest||latest.shut)return;zero={...latest};report('Gaze centered');center.textContent='Recenter gaze'};
+function describe(f){return f?f.dir+' · '+f.blinks+' blinks · brow lift '+f.brow+'/100 · squint '+f.squint+'/100 · forehead texture '+(f.tex??'move closer'):'No face data'}
+function faceFrame(){
+let now=performance.now();
+if(cam.readyState<2||cam.paused||document.hidden)return;
+let w=cam.videoWidth,h=cam.videoHeight,r=detector.detectForVideo(cam,now),p=r.faceLandmarks[0];
+pen.clearRect(0,0,mesh.width,mesh.height);
+if(!p){if(latest)report('Face lost');latest=null;closed=false;center.disabled=true;fs.textContent='NO FACE';$('faceStats').textContent='Face the camera and improve lighting.';return}
+if(!latest)report('Face detected · '+p.length+' landmarks');
+let b=Object.fromEntries(r.faceBlendshapes[0].categories.map(o=>[o.categoryName,o.score]));
+let shut=(b.eyeBlinkLeft+b.eyeBlinkRight)>.94;
+if(shut&&!closed)blinkCount++;closed=shut;
+function eye(i,l,r,t,u){return [(p[i].x-p[l].x)/(p[r].x-p[l].x),(p[i].y-p[t].y)/Math.max(.001,p[u].y-p[t].y)]}
+let a=eye(468,33,133,159,145),d=eye(473,362,263,386,374);
+latest={x:(a[0]+d[0])/2,y:(a[1]+d[1])/2,blinks:blinkCount,shut,tex:texture(p,w,h),brow:Math.round(b.browInnerUp*100),squint:Math.round(50*(b.eyeSquintLeft+b.eyeSquintRight))};
+latest.dir=gaze(latest);lastFace=now;center.disabled=shut;fs.textContent=p.length+' POINTS';$('faceStats').textContent=describe(latest);
+if(!$('showMesh').checked)return;
+let k=Math.max(mesh.width/w,mesh.height/h),X=i=>mesh.width/2+(p[i].x-.5)*w*k,Y=i=>mesh.height/2+(p[i].y-.5)*h*k;
+for(let [edges,col] of [[MP.FaceLandmarker.FACE_LANDMARKS_TESSELATION,'#76ffde55'],[MP.FaceLandmarker.FACE_LANDMARKS_CONTOURS,'#9affebcc']]){
+pen.beginPath();for(let edge of edges||[]){pen.moveTo(X(edge.start),Y(edge.start));pen.lineTo(X(edge.end),Y(edge.end))}pen.strokeStyle=col;pen.stroke()}
+pen.fillStyle='#ffce76';for(let i of [468,473]){pen.beginPath();pen.arc(X(i),Y(i),4,0,Math.PI*2);pen.fill()}}
+async function startFace(){
+if(loop)return;loop=true;fs.textContent='LOADING MODEL';report('Loading offline face model');
+try{detector=await MP.FaceLandmarker.createFromOptions(faceFiles(),{baseOptions:{modelAssetBuffer:asset('model')},runningMode:'VIDEO',outputFaceBlendshapes:true,numFaces:1});
+mask.style.display='none';function run(){try{faceFrame();setTimeout(run,85)}catch(e){fail(e)}}run()}catch(e){fail(e)}
+function fail(e){latest=null;fs.textContent='MODEL ERROR';report('Face model error '+e);$('faceStats').textContent='Tracking unavailable. Voice recording still works. See diagnostic log.'}}
+function faceSummary(a){
+let list=a.filter(x=>x.face);if(!list.length)return 'No tracked face';
+let counts={};for(let {face:f} of list)counts[f.dir]=(counts[f.dir]||0)+1;
+let top=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+return 'Face coverage '+Math.round(100*list.length/a.length)+'% · '+list.at(-1).face.blinks+' blinks · '+top+' '+Math.round(100*counts[top]/list.length)+'% of tracked samples'}
+
+function recorder(source){
+let video=source.getVideoTracks().length,types=video?['video/webm;codecs=vp8,opus','video/webm']:['audio/webm;codecs=opus','audio/webm'];
+let mimeType=types.find(t=>MediaRecorder.isTypeSupported(t));
+let r=new MediaRecorder(source,{...(mimeType?{mimeType}:{}),...(video?{videoBitsPerSecond:800000}:{})});
+r.onerror=e=>report('Recorder error '+e.error);return r}
+async function decode(context,blob){
+report('Clip '+blob.type+' '+blob.size+' bytes');
+const audio=await Promise.race([blob.arrayBuffer().then(b=>context.decodeAudioData(b)),new Promise((_,reject)=>setTimeout(()=>reject(Error('Decode timeout')),8000))]);
+report('Decoded '+audio.duration.toFixed(2)+'s '+audio.sampleRate+'Hz');return audio}
+function analyze(audio,live){
+const pcm=audio.getChannelData(0),sr=audio.sampleRate,arr=[];let i=0;
+for(let j=0;j+2048<=pcm.length;j+=Math.round(sr/10)){
+let t=(j+1024)/sr;while(i+1<live.length&&Math.abs(live[i+1].t-t)<Math.abs(live[i].t-t))i++;
+let b=pcm.subarray(j,j+2048),db=10*Math.log10(1e-10+b.reduce((s,x)=>s+x*x,0)/b.length);
+let x={face:live[i]?.face,t,db,p:db>-62?pitch(b,sr):null,e:live[i]?.e??null,f:live[i]?.f??null,s:null};arr.push(x);
+if(ref&&!adding)rate(x,arr,metrics(arr))
+}
+return arr}
+by('test').onclick=async()=>{
+let ac;by('test').disabled=true;by('feedback').textContent='Testing…';
+try{ac=new AudioContext({sampleRate:48000});await ac.resume();let dest=ac.createMediaStreamDestination(),osc=ac.createOscillator();osc.frequency.value=180;osc.connect(dest);osc.start();
+let r=recorder(dest.stream),parts=[];r.ondataavailable=e=>parts.push(e.data);let done=new Promise((res,rej)=>{r.onstop=res;r.addEventListener('error',e=>rej(e.error))});r.start();await new Promise(res=>setTimeout(res,1550));r.stop();await done;
+let a=analyze(await decode(ac,new Blob(parts,{type:r.mimeType})),[]),f=med(a.map(x=>x.p).filter(Boolean));
+if(!f||Math.abs(f-180)>4)throw Error('Expected 180 Hz, measured '+f);
+report('PASS internal signal '+f.toFixed(1)+'Hz');by('feedback').textContent='Passed · record, decode and pitch. Mic and camera tested separately during use.'
+}catch(e){report('FAIL '+e);by('feedback').textContent='Failed · see log'}finally{ac?.close();by('test').disabled=false}};
+for(let el of [cam,player])for(let name of ['playing','error','stalled','loadedmetadata'])el.addEventListener(name,()=>report(el.id+' '+name+' '+(el.error?.message||el.videoWidth+'x'+el.videoHeight)));
+new MutationObserver(()=>report(msg.textContent)).observe(msg,{childList:true});
+
+function motion(){
+if(!videoOn.checked||!cam.videoWidth)return [null,null];
+let w=cam.videoWidth,h=cam.videoHeight,k=Math.min(w/100,h/56);g.drawImage(cam,(w-100*k)/2,(h-56*k)/2,100*k,56*k,0,0,100,56);
+let a=g.getImageData(0,0,100,56).data,e=0,f=0;
+if(prev)for(let y=6;y<52;y++)for(let x=32;x<68;x++){let i=(100*y+x)*4+1,d=Math.abs(a[i]-prev[i])/2.55;f+=d;if(y>=23&&y<30&&x>=35&&x<65)e+=d}
+let v=prev?[e/210,f/1656]:[null,null];prev=a;return v}
+function pitch(a,sr){
+let best=.69,p=0;
+for(let j=Math.floor(sr/420);j<=sr/70;j++){let xy=0,x=0,y=0;for(let i=0;i<1024;i+=2){let u=a[i],v=a[i+j];xy+=u*v;x+=u*u;y+=v*v}let r=xy/Math.sqrt(x*y);if(r>best){best=r;p=j}else if(p&&r<best-.04)break}
+return p?sr/p:null}
+function metrics(a,all=false){
+let b=all?a:a.slice(-12),v=b.filter(x=>x.p),diff=[],first,last,gap=0,peaks=0;
+a.forEach((x,i)=>{if(!x.p)return;first??=x.t;if(last&&x.t-last>=.45)gap=Math.max(gap,x.t-last-.1);last=x.t;if(x.db>(a[i-1]?.db??-99)+1&&x.db>=(a[i+1]?.db??0))peaks++});
+for(let i=1;i<v.length;i++)if(v[i].t-v[i-1].t<.2)diff.push(Math.abs(v[i].p/v[i-1].p-1)*100)
+return [med(v.map(x=>x.p)),mean(v.map(x=>x.db)),med(diff),last-first>.8?peaks/(last-first):null,first??null,gap,...['e','f'].map(k=>mean(b.map(x=>x[k]).filter(Number.isFinite)))]}
+function calibrate(){ref=names.map((_,i)=>med(base.map(v=>v[i]).filter(Number.isFinite)));scale=ref.map((r,i)=>Math.max([r*.12,5,3,1,.45,.45,2,2][i],2*med(base.map(v=>v[i]).filter(Number.isFinite).map(x=>Math.abs(x-r)))))}
+function display(m=[],s=null){
+stats.innerHTML=names.map((x,i)=>'<div>'+x+'<output>'+(m[i]==null?'—':m[i].toFixed(1)+units[i])+'</output>'+(ref&&i<6&&ref[i]!=null?'<span style="color:#7addc8">Base '+ref[i].toFixed(1)+units[i]+'</span>':'')+'</div>').join('');
+score.textContent=s??'—';band.textContent=s==null?(ref?'Awaiting voice':'Uncalibrated'):s<=30?'Close':s<=65?'Moderate':'Large';
+dial.style.background=s==null?'': 'conic-gradient('+(s<=30?'#79ead1':s<=65?'#ebbc77':'#fc927c')+' '+s+'%,#263746 0)'}
+function draw(el,a,t){let d=el.getContext('2d'),end=Math.max(5,a.at(-1)?.t||0);d.clearRect(0,0,1000,150);
+for(let i=0;i<=5;i++){d.fillStyle='#2a3845';d.fillRect(i*196,0,1,125);d.fillStyle='#aabbcc';d.font='13px monospace';d.fillText((end*i/5).toFixed(1)+'s',Math.min(950,i*196),146)}
+for(let key of ['db','s']){d.strokeStyle=key=='db'?'#6de5c9':'#ebbc77';d.lineWidth=3;d.beginPath();for(let x of a)if(x[key]!=null)d.lineTo(980*x.t/end,123-(key=='db'?Math.max(0,70+x.db)*1.65:x.s*1.2));else d.moveTo(980*x.t/end,123);d.stroke()}
+if(t!=null){d.fillStyle='white';d.fillRect(t/end*980,0,2,125)}}
+function level(){an.getFloatTimeDomainData(buf);return 10*Math.log10(1e-10+buf.reduce((s,x)=>s+x*x,0)/buf.length)}
+function tick(){let t=(performance.now()-start)/1000,db=level(),p=db>gate?pitch(buf,ctx.sampleRate):null,[e,f]=motion(),x={t,p,db,e,f,s:null,face:performance.now()-lastFace<400?latest:null};frames.push(x);let m=metrics(frames);
+rate(x,frames,m);if(x.why)note.textContent=x.why;display(m,x.s);clock.textContent=t.toFixed(1)+" s";draw(plot,frames);if(t>=60)finish()}
+function rate(x,frames,m){if(ref&&!adding&&m[0]&&frames.filter(z=>z.p).length>=3){
+let parts=m.slice(0,6).flatMap((v,i)=>v==null||ref[i]==null?[]:[{i,d:v-ref[i],z:Math.abs(v-ref[i])/scale[i]}]).sort((a,b)=>b.z-a.z);
+x.s=Math.round(mean(parts.map(o=>Math.min(100,50*o.z))));x.why=parts.slice(0,3).map(o=>names[o.i]+' '+(o.d>=0?'+':'')+o.d.toFixed(1)+(o.i===1?' dB':units[o.i])).join(' · ');}
+}
+function finish(){if(rec.state!=="recording")return;clearInterval(timer);go.disabled=true;rec.stop()}
+function save(a,url,label){
+let m=metrics(a,true),cal=!ref||adding;let version=profileId+"."+rev;
+let count=a.filter(x=>x.p).length,ok=count>=(cal?6:3)&&(!cal||m[3]!=null);
+report('Samples '+a.length+' voiced '+count+' peak level '+Math.max(-100,...a.map(x=>x.db)).toFixed(1)+' dBFS accepted='+ok);
+if(!ok){msg.textContent='Clip kept for replay. Too little clear voice. Speak for 4–6 seconds and retry this question.';note.textContent='Insufficient voice for scoring';display(m);draw(plot,a)}
+else if(cal){base.push(m);revise();version=profileId+'.'+rev}
+else q.value='';
+let total=ok&&!cal?overall(m):null;let peak=a.filter(x=>x.s!=null).sort((x,y)=>y.s-x.s)[0],btn=document.createElement('button');if(!n)log.replaceChildren();
+btn.textContent='▷  '+(++n)+'   '+label+'  ·  '+a.at(-1).t.toFixed(1)+'s  ·  '+(!ok?'Retry':cal?'Baseline':'Overall '+total+' · Peak '+(peak?.s??'—'))+' · P'+version;log.prepend(btn);
+btn.onclick=()=>{titleClip.textContent=label;player.src=url;$('faceReplay').textContent=faceSummary(a);player.ontimeupdate=()=>{draw(trace,a,player.currentTime);$('faceReplay').textContent=faceSummary(a)+' / '+player.currentTime.toFixed(1)+'s · '+describe(a.find(x=>x.t>=player.currentTime)?.face)};draw(trace,a);events.replaceChildren();let marks=[];
+for(let x of a.filter(x=>x.s>=31||x===peak).sort((x,y)=>y.s-x.s))if(marks.every(y=>Math.abs(x.t-y.t)>1.4))marks.push(x);
+for(let x of marks.sort((x,y)=>x.t-y.t)){let b=document.createElement('button');b.textContent=x.t.toFixed(1)+'s · '+x.s+'/100 · '+x.why;b.onclick=()=>{player.currentTime=Math.max(0,x.t-1);player.play()};events.append(b)}
+if(cal||!ok)events.textContent=names.map((s,i)=>m[i]==null?'':s+' '+m[i].toFixed(1)+units[i]).filter(Boolean).join(' · ');let before='',last=-1,blinks=0;
+for(let x of a){let f=x.face;if(!f)continue;
+let blink=f.blinks>blinks;blinks=f.blinks;
+if(!blink&&(before===f.dir||x.t-last<.55||f.shut||f.dir==='Set forward gaze'))continue;
+if(!blink){before=f.dir;last=x.t}
+let jump=document.createElement('button');jump.textContent=x.t.toFixed(1)+'s · '+(blink?'Blink estimate':'Gaze · '+f.dir);jump.onclick=()=>{player.currentTime=Math.max(0,x.t-.45);player.play()};events.append(jump)}
+pop.showModal()};
+if(!ok)return;draw(plot,a);display(m,total);msg.textContent=ref?'Enter the next question. Start recording just as the question ends.':'Ready for the next calibration answer.';note.textContent=peak?'Peak at '+peak.t.toFixed(1)+'s · '+peak.why:'Baseline answer saved.';note.textContent+=' · '+faceSummary(a)}
+pop.onclose=()=>player.pause();
+
+let busy=false;
+function state(){
+let mic=stream?.getAudioTracks()[0],v=stream?.getVideoTracks()[0];
+health.textContent='Microphone · '+(mic?.readyState||'off')+'   /   Camera · '+(v?.readyState||'off')+'   /   '+(location.protocol==='file:'?'Local file':'Local app');
+mask.hidden=!v;addCam.hidden=!mic||!!v||!videoOn.checked;videoOn.disabled=!!v;
+go.textContent=mic?'Record answer':'Enable microphone';
+}
+videoOn.onchange=state;
+state();
+function problem(e,device){report(device+" error "+e);
+let tips={NotAllowedError:'Check Chrome site permissions and Chromebook Settings → Privacy and security → Privacy controls. If the local file is blocked, use the extension edition.',NotFoundError:'No matching input found. Check connected devices.',NotReadableError:'Close other apps using this device, then retry.',SecurityError:'Access blocked by browser policy. Try the extension edition.'};
+msg.textContent=device+' — '+e.name+' · '+e.message+' '+(tips[e.name]||'')+(device==='Camera'?' You can still record audio.':'');
+}
+async function connect(video){
+if(busy)return;
+busy=true;go.disabled=addCam.disabled=true;
+let device=video?'Camera':'Microphone';
+health.textContent='Waiting for '+device.toLowerCase()+' permission…';
+msg.textContent='Check the permission prompt near the address bar. If already allowed, connection starts automatically.';
+try{
+if(!navigator.mediaDevices?.getUserMedia)throw new Error('Media capture unavailable here. Open directly in Chrome or use the extension edition.');
+report(device+" requested");let input=await navigator.mediaDevices.getUserMedia(video?{video:true,audio:false}:{audio:true,video:false});
+report(device+" connected");if(video){
+stream.addTrack(input.getVideoTracks()[0]);cam.srcObject=input;await cam.play();startFace();tag.textContent='CAMERA + MIC';msg.textContent='Look at the camera and set forward gaze in Face Landmarks. Confirm consent to record.';
+}else{
+stream=input;tag.textContent='MIC ON';ctx=new AudioContext({sampleRate:48000});an=ctx.createAnalyser();an.fftSize=2048;buf=new Float32Array(2048);ctx.createMediaStreamSource(stream).connect(an);ctx.resume().catch(e=>problem(e,device));
+msg.textContent='Microphone connected. '+(videoOn.checked?'Click Enable camera. ':'')+'Confirm consent before recording.';
+}
+input.getTracks().forEach(t=>t.onended=()=>{report(t.kind+" ended");health.textContent=device+' disconnected. Clear & disconnect to restart.'});
+}catch(e){if(!video){stream?.getTracks().forEach(t=>t.stop());stream=null;ctx?.close()}else{cam.srcObject?.getTracks().forEach(t=>{t.stop();stream.removeTrack(t)})}problem(e,device)}
+finally{busy=false;go.disabled=addCam.disabled=false;state()}
+}
+addCam.onclick=()=>connect(true);
+go.onclick=async()=>{
+if(rec?.state==='recording')return finish();
+if(!stream)return connect(false);
+if(!agree.checked){msg.textContent='Confirm recording consent first.';agree.focus();return}
+try{
+let label=q.value.trim();if(!label){q.focus();msg.textContent='Enter a question first.';return}
+busySample=true;profile();go.disabled=addCam.disabled=true;videoOn.disabled=true;await ctx.resume();rec=recorder(stream);let chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=async()=>{
+clearInterval(timer);go.disabled=true;msg.textContent='Decoding recording…';
+try{
+let blob=new Blob(chunks,{type:rec.mimeType});if(!blob.size)throw Error('Recorder produced an empty clip');
+let result=frames;
+try{result=analyze(await decode(ctx,blob),frames)}catch(e){report('Decode failed, using live samples • '+e)}
+save(result,URL.createObjectURL(blob),label);
+}catch(e){problem(e,'Processing')}finally{busySample=false;profile();go.disabled=agree.disabled=false;q.readOnly=!ref;addCam.disabled=false;state();tag.textContent='CONNECTED'}};
+report('Recording '+rec.mimeType+' audio='+ctx.state+' '+ctx.sampleRate+'Hz');
+blinkCount=0;rec.start();go.disabled=false;start=performance.now();frames=[];prev=null;agree.disabled=q.readOnly=true;go.textContent='Finish answer';tag.textContent='● RECORDING';msg.textContent='Answer in a full sentence, then finish. Automatic stop at 60 seconds.';note.textContent='Listening for voice…';timer=setInterval(tick,100)}
+catch(err){busySample=false;profile();stream?.getTracks().forEach(t=>t.stop());stream=null;ctx?.close();videoOn.disabled=go.disabled=addCam.disabled=false;tag.textContent='DEVICES OFF';state();problem(err,'Recording')}}
+report('Ready');profile();q.value=prompts[0];q.placeholder='Enter your question';display();draw(plot,[]);
+setInterval(()=>{meter.value=stream&&an?Math.max(-90,level()):-90},100);})();
+</script></html>
